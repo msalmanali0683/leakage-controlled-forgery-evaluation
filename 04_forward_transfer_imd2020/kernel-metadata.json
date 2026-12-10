@@ -1,0 +1,20 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-step2-imd2020-forward",
+  "title": "LCFE Step2 IMD2020 Forward",
+  "code_file": "eval_step2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "saikotahmed/imd2020",
+    "YOUR_KAGGLE_USERNAME/lcfe-step1-checkpoints"
+  ],
+  "kernel_sources": [
+    "YOUR_KAGGLE_USERNAME/lcfe-step0-clean-benchmark"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

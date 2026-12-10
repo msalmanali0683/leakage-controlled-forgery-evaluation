@@ -1,0 +1,19 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-casia-archive-audit",
+  "title": "LCFE CASIA Archive Audit",
+  "code_file": "casia_audit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "divg07/casia-20-image-tampering-detection-dataset"
+  ],
+  "kernel_sources": [
+    "harishsinghbhadauria/casia"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

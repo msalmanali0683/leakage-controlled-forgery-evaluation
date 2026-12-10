@@ -1,0 +1,20 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-step1-train",
+  "title": "LCFE Step1 Train",
+  "code_file": "train_step1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "divg07/casia-20-image-tampering-detection-dataset",
+    "tristanzhang32/ai-generated-images-vs-real-images"
+  ],
+  "kernel_sources": [
+    "YOUR_KAGGLE_USERNAME/lcfe-step0-clean-benchmark"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

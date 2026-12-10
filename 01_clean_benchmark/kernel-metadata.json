@@ -1,0 +1,18 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-step0-clean-benchmark",
+  "title": "LCFE Step0 Clean Benchmark",
+  "code_file": "build_benchmark.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "divg07/casia-20-image-tampering-detection-dataset",
+    "tristanzhang32/ai-generated-images-vs-real-images"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

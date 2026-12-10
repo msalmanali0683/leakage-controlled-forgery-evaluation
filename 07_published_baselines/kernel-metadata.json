@@ -1,0 +1,22 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-step7-baselines",
+  "title": "LCFE Step7 Baselines",
+  "code_file": "train_step7.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "divg07/casia-20-image-tampering-detection-dataset",
+    "tristanzhang32/ai-generated-images-vs-real-images",
+    "saikotahmed/imd2020"
+  ],
+  "kernel_sources": [
+    "YOUR_KAGGLE_USERNAME/lcfe-step0-clean-benchmark",
+    "YOUR_KAGGLE_USERNAME/lcfe-step2-imd2020-forward"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,12 @@
+# Local tools: Kaggle CLI, analysis scripts, local smoke tests.
+# Training and evaluation run on Kaggle, whose image already has these packages.
+kaggle>=1.7
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0        # with WebP support (needed by 08_cue_augmentation)
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
