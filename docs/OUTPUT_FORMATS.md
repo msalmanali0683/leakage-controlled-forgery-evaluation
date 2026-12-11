@@ -42,6 +42,7 @@ The decision threshold is 0.5.
 | 04 | `preds/{A0,B}_s{seed}_{plain,tta}.csv` | none |
 | 05 | `preds/{home,casia}_{A0,B}_s{seed}_{plain,tta}.csv` | none |
 | 06, 07, 08 | `preds/{casia,imd}_{model}_s{seed}_{condition}.csv` | `ext` |
+| 09 | `preds/{A0,B}_{real,permuted}_s{seed}_{original,shuffle4,shuffle8,shuffle16}.csv` | none |
 
 ## `results.jsonl`
 

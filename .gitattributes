@@ -1,0 +1,2 @@
+splits/*.csv -text
+predictions/**/*.csv -text

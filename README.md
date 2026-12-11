@@ -1,14 +1,15 @@
 # Leakage-controlled evaluation of image forgery detectors
 
-Code for the paper *Detecting Image Forgery Reliably Using a Leakage Controlled
-Evaluation Framework* (under review; the citation will be added on acceptance).
+Code, split list and per-image predictions for the paper *Evaluating Image Forgery
+Detectors Reliably Using a Leakage Controlled Evaluation Framework* (under review; the citation will be added on acceptance).
 
 The repository is a complete, step-by-step pipeline that asks one question:
 **when a forgery detector scores about 98% on CASIA v2, what has it actually
 learned?** It builds a clean benchmark without duplicate leakage, trains
 detectors on it, and then checks the result from every side: transfer to another
 dataset in both directions, removal of file-format and image-size cues, two
-published detectors trained under the same protocol, and a training-time remedy.
+published detectors trained under the same protocol, a training-time remedy, and
+permuted-label and patch-shuffle controls.
 
 Every step lives in its own numbered folder with its own `README.md`
 (purpose, inputs, how to run, outputs, run time). Run the folders in order.
@@ -28,10 +29,13 @@ Every step lives in its own numbered folder with its own `README.md`
 | [`06_shortcut_tests`](06_shortcut_tests) | steps 4-5 | Re-tests the step 1 models after JPEG re-compression and resizing, which remove the format and size differences between classes | Kaggle T4 GPU | about 2.3 h |
 | [`07_published_baselines`](07_published_baselines) | step 7 | Re-implements ELA-CNN and the Bayar-Stamm constrained CNN, trains them under the same protocol and runs the same tests | Kaggle T4 GPU | about 1.4 h |
 | [`08_cue_augmentation`](08_cue_augmentation) | step 9 | Retrains A0 with random resizing and JPEG re-saving, and tests it on held-out codecs and on IMD2020 | Kaggle T4 x2 GPU | about 6 h (estimate) |
+| [`09_shortcut_controls`](09_shortcut_controls) | step 10 | Permuted-label training and patch-shuffle evaluation (4x4, 8x8, 16x16 grids) of A0 and B | Kaggle T4 x2 GPU | about 3.5 h |
+| [`splits`](splits) | - | The exact split list used in the paper, with MD5 and SHA-256 | - | - |
+| [`predictions`](predictions) | - | Per-image test probabilities of every run in the paper | - | - |
 | [`tools`](tools) | - | Confidence intervals and tests computed from confusion matrices | local CPU | seconds |
 | [`docs`](docs) | - | Dataset sources, Kaggle guide, output file formats | - | - |
 
-The internal step numbers (step 0, step 1, ..., step 9) are kept in file names
+The internal step numbers (step 0, step 1, ..., step 10) are kept in file names
 and log lines so they match the paper. Steps 6 and 8 were planned but not run.
 
 ## Pipeline
@@ -50,6 +54,7 @@ flowchart TD
     E --> H
     D --> I[08 cue augmentation]
     E --> I
+    D --> J[09 permuted labels<br/>and patch shuffle]
 ```
 
 ## Quick start
@@ -85,6 +90,7 @@ flowchart TD
    kaggle kernels push -p 06_shortcut_tests            --accelerator NvidiaTeslaT4
    kaggle kernels push -p 07_published_baselines       --accelerator NvidiaTeslaT4
    kaggle kernels push -p 08_cue_augmentation          --accelerator NvidiaTeslaT4
+   kaggle kernels push -p 09_shortcut_controls         --accelerator NvidiaTeslaT4
    ```
 
 ## Design rules used in every step
@@ -141,6 +147,9 @@ score (see [`docs/OUTPUT_FORMATS.md`](docs/OUTPUT_FORMATS.md)):
 ├── 06_shortcut_tests/            eval_step45.py
 ├── 07_published_baselines/       train_step7.py
 ├── 08_cue_augmentation/          train_step9.py
+├── 09_shortcut_controls/         train_step10.py
+├── splits/                       benchmark_splits.csv, MD5SUMS.txt, SHA256SUMS.txt
+├── predictions/                  per-image probabilities, one folder per step
 └── tools/                        ci_from_confusion.py
 ```
 
@@ -151,10 +160,15 @@ definition: datasets, upstream kernels, GPU, internet).
 
 - **No images.** All data comes from public Kaggle datasets; see
   [`docs/DATASETS.md`](docs/DATASETS.md).
-- **No trained weights.** Each checkpoint is about 200 MB. They are written to the
-  kernel output (`ckpt/`) when you run the steps.
-- **No results.** The numbers are reported in the paper. Every script writes its
-  own `eval_report.txt` and `summary.csv`, so you can compare your run with the paper.
+- **No trained weights in git.** Each checkpoint is about 200 MB. They are written
+  to the kernel output (`ckpt/`) when you run the steps.
+
+## Split list and predictions
+
+- [`splits/benchmark_splits.csv`](splits) is the exact split of the paper
+  (MD5 `35f847c34f4da3d417c1f10fd866c9b4`). Your step 01 run should reproduce it.
+- [`predictions/`](predictions) holds the per-image test probabilities of every
+  run, so every table can be recomputed without a GPU.
 
 ## Licence
 
