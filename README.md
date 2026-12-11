@@ -30,13 +30,14 @@ Every step lives in its own numbered folder with its own `README.md`
 | [`07_published_baselines`](07_published_baselines) | step 7 | Re-implements ELA-CNN and the Bayar-Stamm constrained CNN, trains them under the same protocol and runs the same tests | Kaggle T4 GPU | about 1.4 h |
 | [`08_cue_augmentation`](08_cue_augmentation) | step 9 | Retrains A0 with random resizing and JPEG re-saving, and tests it on held-out codecs and on IMD2020 | Kaggle T4 x2 GPU | about 6 h (estimate) |
 | [`09_shortcut_controls`](09_shortcut_controls) | step 10 | Permuted-label training and patch-shuffle evaluation (4x4, 8x8, 16x16 grids) of A0 and B | Kaggle T4 x2 GPU | about 3.5 h |
+| [`10_defacto_audit`](10_defacto_audit) | step 8 | Rebuilds the DEFACTO-vs-COCO pairing with lineage control and tests whether the classifier uses the file-format cue (metadata probes, matched re-encoding) | Kaggle T4 x2 GPU | about 2 h |
 | [`splits`](splits) | - | The exact split list used in the paper, with MD5 and SHA-256 | - | - |
 | [`predictions`](predictions) | - | Per-image test probabilities of every run in the paper | - | - |
 | [`tools`](tools) | - | Confidence intervals and tests computed from confusion matrices | local CPU | seconds |
 | [`docs`](docs) | - | Dataset sources, Kaggle guide, output file formats | - | - |
 
 The internal step numbers (step 0, step 1, ..., step 10) are kept in file names
-and log lines so they match the paper. Steps 6 and 8 were planned but not run.
+and log lines so they match the paper. Step 6 was planned but not run; step 8 is in folder 10.
 
 ## Pipeline
 
@@ -55,6 +56,7 @@ flowchart TD
     D --> I[08 cue augmentation]
     E --> I
     D --> J[09 permuted labels<br/>and patch shuffle]
+    K[10 DEFACTO vs COCO audit]
 ```
 
 ## Quick start
@@ -91,6 +93,7 @@ flowchart TD
    kaggle kernels push -p 07_published_baselines       --accelerator NvidiaTeslaT4
    kaggle kernels push -p 08_cue_augmentation          --accelerator NvidiaTeslaT4
    kaggle kernels push -p 09_shortcut_controls         --accelerator NvidiaTeslaT4
+   kaggle kernels push -p 10_defacto_audit             --accelerator NvidiaTeslaT4
    ```
 
 ## Design rules used in every step
@@ -148,7 +151,8 @@ score (see [`docs/OUTPUT_FORMATS.md`](docs/OUTPUT_FORMATS.md)):
 ├── 07_published_baselines/       train_step7.py
 ├── 08_cue_augmentation/          train_step9.py
 ├── 09_shortcut_controls/         train_step10.py
-├── splits/                       benchmark_splits.csv, MD5SUMS.txt, SHA256SUMS.txt
+├── 10_defacto_audit/             train_step8.py
+├── splits/                       benchmark_splits.csv, defacto_coco_splits.csv, checksums
 ├── predictions/                  per-image probabilities, one folder per step
 └── tools/                        ci_from_confusion.py
 ```

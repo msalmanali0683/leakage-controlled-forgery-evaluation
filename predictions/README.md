@@ -14,6 +14,7 @@ without a GPU.
 | `07_published_baselines` | 7 | ELA-CNN and Bayar-Stamm CNN under the same protocol and tests |
 | `08_cue_augmentation` | 9 | A0 trained with cue-randomising augmentation (`A0aug`), and A0 on the new conditions |
 | `09_shortcut_controls` | 10 | patch shuffle (5 seeds) and permuted-label training (seed 42) |
+| `10_defacto_audit` | 8 | DEFACTO vs COCO, two classes: `A0_<trained on>_s42_<tested on>.csv`, native or matched (re-encoded) files; columns `uid, cls, label, p_auth, p_spl` |
 
 Columns: `rel_path` (image path inside its source dataset), `label` (0 authentic,
 1 AI-generated, 2 spliced; for IMD2020 0 authentic, 1 manipulated) and

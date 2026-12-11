@@ -1,0 +1,18 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/lcfe-step8-defacto",
+  "title": "LCFE Step8 DEFACTO",
+  "code_file": "train_step8.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "defactodataset/defactosplicing",
+    "xthink/coco-2017-val-images"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

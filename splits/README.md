@@ -13,6 +13,12 @@ the paper. It is the output of `01_clean_benchmark/build_benchmark.py` and has
 
 13,572 lineage groups (`group_id`); every group lies in one split only.
 
+## DEFACTO-vs-COCO split
+
+`defacto_coco_splits.csv` is the split of the external audit in
+[`10_defacto_audit`](../10_defacto_audit): 9,000 images (4,500 per class), with the
+COCO ids linked to each image, its group and its split.
+
 ## Checksums
 
 ```
