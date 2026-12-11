@@ -1,0 +1,7 @@
+rel_path,case,p_auth,p_ai,p_spl,width,height
+Authentic/1cfo34_orig.jpg,"Authentic, labelled AI-generated",0.0001,0.9998,0.0001,2276,1569
+Authentic/1diu8r_orig.jpg,"Authentic, labelled AI-generated",0.0001,0.9998,0.0001,660,990
+Authentic/1a41rr_orig.jpg,"Authentic, labelled spliced",0.0006,0.0012,0.9982,1836,2448
+Authentic/1af7t4_orig.jpg,"Authentic, labelled spliced",0.0052,0.0009,0.9940,1555,2332
+img/c9w5t18_0.jpg,"Manipulated, labelled authentic",0.9821,0.0099,0.0080,620,497
+img/c93zetz_0.jpg,"Manipulated, labelled authentic",0.9753,0.0215,0.0032,1600,1200

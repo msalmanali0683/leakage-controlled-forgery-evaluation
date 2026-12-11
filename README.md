@@ -154,7 +154,7 @@ score (see [`docs/OUTPUT_FORMATS.md`](docs/OUTPUT_FORMATS.md)):
 ├── 10_defacto_audit/             train_step8.py
 ├── splits/                       benchmark_splits.csv, defacto_coco_splits.csv, checksums
 ├── predictions/                  per-image probabilities, one folder per step
-└── tools/                        ci_from_confusion.py
+└── tools/                        ci_from_confusion.py, imd2020_error_examples.py
 ```
 
 Each step folder also holds a `kernel-metadata.json` (the Kaggle kernel
