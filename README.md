@@ -160,8 +160,12 @@ definition: datasets, upstream kernels, GPU, internet).
 
 - **No images.** All data comes from public Kaggle datasets; see
   [`docs/DATASETS.md`](docs/DATASETS.md).
-- **No trained weights in git.** Each checkpoint is about 200 MB. They are written
-  to the kernel output (`ckpt/`) when you run the steps.
+- **No trained weights in git.** Each checkpoint is about 200 MB. The ten step 1
+  checkpoints (A0 and B, seeds 42 to 46) used for every test in the paper are
+  attached to the release
+  [`v1.0-checkpoints`](https://github.com/msalmanali0683/leakage-controlled-forgery-evaluation/releases/tag/v1.0-checkpoints),
+  with SHA-256 checksums and loading instructions. Other steps write their weights
+  to the kernel output (`ckpt/`).
 
 ## Split list and predictions
 
